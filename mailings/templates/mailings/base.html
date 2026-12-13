@@ -21,12 +21,27 @@
             <div class="col-md-2 sidebar p-3 text-white d-flex flex-column">
                 <h3 class="mb-4 text-center border-bottom pb-2">Mailer</h3>
                 <ul class="nav flex-column mb-auto">
+                    <li><a href="{% url 'mailings:home' %}" class="mb-2">🏠 Главная</a></li>
                     <li><a href="{% url 'mailings:recipient_list' %}" class="mb-2">👤 Клиенты</a></li>
                     <li><a href="{% url 'mailings:message_list' %}" class="mb-2">✉️ Сообщения</a></li>
                     <li><a href="{% url 'mailings:mailing_list' %}" class="mb-2">🚀 Рассылки</a></li>
                 </ul>
-                <div class="mt-auto">
-                    <a href="/admin/" class="text-warning">⚙️ Админка</a>
+
+                <!-- Блок с пользователем и кнопками в самом низу -->
+                <div class="mt-auto border-top pt-3">
+                    <a href="/admin/" class="text-warning d-block mb-3 text-decoration-none">⚙️ Админка</a>
+
+                    {% if user.is_authenticated %}
+                        <div class="text-white mb-2 small text-truncate" title="{{ user.email }}">
+                            👤 {{ user.email }}
+                        </div>
+                        <form action="{% url 'users:logout' %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm btn-outline-danger w-100">Выйти</button>
+                        </form>
+                    {% else %}
+                        <a href="{% url 'users:login' %}" class="btn btn-sm btn-outline-success w-100">Войти</a>
+                    {% endif %}
                 </div>
             </div>
 

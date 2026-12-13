@@ -1,6 +1,7 @@
+from django.conf import settings
 from django.core.mail import send_mail
 from django.utils import timezone
-from django.conf import settings
+
 from .models import Mailing, MailingAttempt
 
 
@@ -38,8 +39,8 @@ def send_mailing(mailing_id):
             attempts_to_create.append(
                 MailingAttempt(
                     mailing=mailing,
-                    status='Успешно',
-                    server_response='Письмо отправлено.'
+                    status="Успешно",
+                    server_response="Письмо отправлено.",
                 )
             )
             success_count += 1
@@ -47,9 +48,7 @@ def send_mailing(mailing_id):
             # Если ошибка, тоже готовим запись в список
             attempts_to_create.append(
                 MailingAttempt(
-                    mailing=mailing,
-                    status='Не успешно',
-                    server_response=str(e)
+                    mailing=mailing, status="Не успешно", server_response=str(e)
                 )
             )
 
@@ -57,4 +56,7 @@ def send_mailing(mailing_id):
     if attempts_to_create:
         MailingAttempt.objects.bulk_create(attempts_to_create)
 
-    return True, f"Рассылка завершена. Успешно: {success_count}, Ошибок: {len(attempts_to_create) - success_count}."
+    return (
+        True,
+        f"Рассылка завершена. Успешно: {success_count}, Ошибок: {len(attempts_to_create) - success_count}.",
+    )
