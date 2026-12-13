@@ -1,0 +1,50 @@
+{% extends 'mailings/base.html' %}
+
+{% block title %}Главная страница{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold">Сервис управления рассылками</h1>
+        <p class="lead text-muted">Добро пожаловать в панель управления. Здесь вы можете создавать клиентов, писать сообщения и запускать рассылки.</p>
+    </div>
+
+    <div class="row text-center mb-5">
+        <!-- Карточка 1: Всего рассылок -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-primary h-100">
+                <div class="card-body py-4">
+                    <h5 class="card-title text-muted mb-3">Всего создано рассылок</h5>
+                    <h2 class="display-3 text-primary fw-bold">{{ total_mailings }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Карточка 2: Активные рассылки -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-success h-100">
+                <div class="card-body py-4">
+                    <h5 class="card-title text-muted mb-3">Активных рассылок (сейчас)</h5>
+                    <h2 class="display-3 text-success fw-bold">{{ active_mailings }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Карточка 3: Уникальные клиенты -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-info h-100">
+                <div class="card-body py-4">
+                    <h5 class="card-title text-muted mb-3">Всего получателей</h5>
+                    <h2 class="display-3 text-info fw-bold">{{ total_recipients }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Блок с кнопками быстрых действий -->
+    <div class="d-flex justify-content-center gap-3">
+        <a href="{% url 'mailings:mailing_create' %}" class="btn btn-lg btn-primary px-4">🚀 Создать рассылку</a>
+        <a href="{% url 'mailings:mailing_list' %}" class="btn btn-lg btn-outline-secondary px-4">Посмотреть все</a>
+    </div>
+</div>
+{% endblock %}

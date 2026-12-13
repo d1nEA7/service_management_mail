@@ -1,0 +1,56 @@
+{% extends 'mailings/base.html' %}
+
+{% block title %}
+    {% if object %}Редактирование рассылки{% else %}Новая рассылка{% endif %}
+{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">
+    {% if object %}Редактировать рассылку #{{ object.id }}{% else %}Создать новую рассылку{% endif %}
+</h2>
+
+<div class="card shadow-sm p-4" style="max-width: 800px;">
+    <form method="post">
+        {% csrf_token %}
+
+        <!-- Вывод общих ошибок формы (например, если дата начала в прошлом) -->
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <!-- Вывод ошибок конкретных полей (валидация из метода clean) -->
+        {% if form.errors %}
+            <div class="alert alert-danger">Пожалуйста, исправьте ошибки ниже.</div>
+        {% endif %}
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Дата и время начала</label>
+                {{ form.start_time }}
+                {% if form.start_time.errors %}<div class="text-danger small">{{ form.start_time.errors }}</div>{% endif %}
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Дата и время окончания</label>
+                {{ form.end_time }}
+                {% if form.end_time.errors %}<div class="text-danger small">{{ form.end_time.errors }}</div>{% endif %}
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-bold">Сообщение</label>
+            {{ form.message }}
+            {% if form.message.errors %}<div class="text-danger small">{{ form.message.errors }}</div>{% endif %}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-bold">Получатели</label>
+            <div class="form-text text-muted mb-1">Зажмите Ctrl (или Cmd), чтобы выбрать несколько клиентов.</div>
+            {{ form.recipients }}
+            {% if form.recipients.errors %}<div class="text-danger small">{{ form.recipients.errors }}</div>{% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-success">Сохранить</button>
+        <a href="{% url 'mailings:mailing_list' %}" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>
+{% endblock %}

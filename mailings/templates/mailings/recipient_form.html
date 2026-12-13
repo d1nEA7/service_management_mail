@@ -1,0 +1,44 @@
+{% extends 'mailings/base.html' %}
+
+{% block title %}
+    {% if object %}Редактирование клиента{% else %}Новый клиент{% endif %}
+{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">
+    {% if object %}Редактировать клиента: {{ object.email }}{% else %}Добавить нового клиента{% endif %}
+</h2>
+
+<div class="card shadow-sm p-4" style="max-width: 600px;">
+    <form method="post">
+        {% csrf_token %}
+        
+        <!-- Выводим ошибки формы, если они есть -->
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <!-- Выводим поля формы -->
+        <div class="mb-3">
+            <label for="{{ form.email.id_for_label }}" class="form-label fw-bold">Email</label>
+            {{ form.email }}
+            {% if form.email.errors %}<div class="text-danger small">{{ form.email.errors }}</div>{% endif %}
+        </div>
+        
+        <div class="mb-3">
+            <label for="{{ form.full_name.id_for_label }}" class="form-label fw-bold">Ф. И. О.</label>
+            {{ form.full_name }}
+            {% if form.full_name.errors %}<div class="text-danger small">{{ form.full_name.errors }}</div>{% endif %}
+        </div>
+
+        <div class="mb-3">
+            <label for="{{ form.comment.id_for_label }}" class="form-label fw-bold">Комментарий</label>
+            {{ form.comment }}
+            {% if form.comment.errors %}<div class="text-danger small">{{ form.comment.errors }}</div>{% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-success">Сохранить</button>
+        <a href="{% url 'mailings:recipient_list' %}" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>
+{% endblock %}
