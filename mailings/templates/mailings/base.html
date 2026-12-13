@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Сервис рассылок{% endblock %}</title>
+    <!-- Подключение Bootstrap CSS (через CDN для скорости) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Немного кастомных стилей для красоты */
+        .sidebar { min-height: 100vh; background-color: #212529; }
+        .sidebar a { color: #adb5bd; text-decoration: none; padding: 10px 15px; display: block; border-radius: 5px;}
+        .sidebar a:hover, .sidebar a.active { background-color: #343a40; color: #fff; }
+        .main-content { padding: 20px 40px; }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Боковая панель -->
+            <div class="col-md-2 sidebar p-3 text-white d-flex flex-column">
+                <h3 class="mb-4 text-center border-bottom pb-2">Mailer</h3>
+                <ul class="nav flex-column mb-auto">
+                    <li><a href="{% url 'mailings:recipient_list' %}" class="mb-2">👤 Клиенты</a></li>
+                    <li><a href="{% url 'mailings:message_list' %}" class="mb-2">✉️ Сообщения</a></li>
+                    <li><a href="{% url 'mailings:mailing_list' %}" class="mb-2">🚀 Рассылки</a></li>
+                </ul>
+                <div class="mt-auto">
+                    <a href="/admin/" class="text-warning">⚙️ Админка</a>
+                </div>
+            </div>
+
+            <!-- Основной контент -->
+            <main class="col-md-10 main-content">
+                <!-- Сообщения об успехе (например, после сохранения) -->
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                {% block content %}
+                <!-- Сюда будет вставляться контент дочерних страниц -->
+                {% endblock %}
+            </main>
+        </div>
+    </div>
+
+    <!-- Подключение Bootstrap JS (для работы выпадающих меню и уведомлений) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

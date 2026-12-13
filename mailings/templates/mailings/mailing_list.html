@@ -1,0 +1,51 @@
+{% extends 'mailings/base.html' %}
+
+{% block title %}Список рассылок{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Список рассылок</h2>
+    <a href="{% url 'mailings:mailing_create' %}" class="btn btn-primary">+ Создать рассылку</a>
+</div>
+
+<table class="table table-striped table-hover align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Сообщение</th>
+            <th>Статус</th>
+            <th>Начало</th>
+            <th>Окончание</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for mailing in mailings %}
+        <tr>
+            <td>{{ mailing.id }}</td>
+            <td>{{ mailing.message.subject }}</td>
+            <td>
+                <!-- Красивые цвета для статусов -->
+                {% if mailing.status == 'Создана' %}
+                    <span class="badge bg-secondary">{{ mailing.status }}</span>
+                {% elif mailing.status == 'Запущена' %}
+                    <span class="badge bg-success">{{ mailing.status }}</span>
+                {% else %}
+                    <span class="badge bg-danger">{{ mailing.status }}</span>
+                {% endif %}
+            </td>
+            <td>{{ mailing.start_time|date:"d.m.Y H:i" }}</td>
+            <td>{{ mailing.end_time|date:"d.m.Y H:i" }}</td>
+            <td>
+                <a href="{% url 'mailings:mailing_update' mailing.pk %}" class="btn btn-sm btn-outline-secondary">Изменить</a>
+                <a href="{% url 'mailings:mailing_delete' mailing.pk %}" class="btn btn-sm btn-outline-danger">Удалить</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" class="text-center text-muted py-4">Пока нет ни одной рассылки.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
