@@ -4,7 +4,7 @@ from . import views
 app_name = 'mailings'
 
 urlpatterns = [
-    # --- Получатели (Recipients) ---
+    path('', views.HomeView.as_view(), name='home'),
     # Список всех получателей
     path('recipients/', views.RecipientListView.as_view(), name='recipient_list'),
 
@@ -24,4 +24,5 @@ urlpatterns = [
     path('mailings/create/', views.MailingCreateView.as_view(), name='mailing_create'),
     path('mailings/<int:pk>/update/', views.MailingUpdateView.as_view(), name='mailing_update'),
     path('mailings/<int:pk>/delete/', views.MailingDeleteView.as_view(), name='mailing_delete'),
+    path('mailings/<int:pk>/send/', views.MailingSendView.as_view(), name='mailing_send'),
 ]

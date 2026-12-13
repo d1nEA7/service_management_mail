@@ -39,6 +39,10 @@
             <td>
                 <a href="{% url 'mailings:mailing_update' mailing.pk %}" class="btn btn-sm btn-outline-secondary">Изменить</a>
                 <a href="{% url 'mailings:mailing_delete' mailing.pk %}" class="btn btn-sm btn-outline-danger">Удалить</a>
+                <form action="{% url 'mailings:mailing_send' mailing.pk %}" method="post" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-success">Запустить</button>
+                </form>
             </td>
         </tr>
         {% empty %}
